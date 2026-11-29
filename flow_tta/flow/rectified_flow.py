@@ -102,7 +102,7 @@ def sdedit_project(
                 x_req = x_t.detach().requires_grad_(True)
                 v = _predict_velocity(model, x_req, t, cond, cfg_scale)
                 x1_hat = x_req + (1.0 - t_val) * v
-                loss = F.mse_loss(classifier(x1_hat), ref_logits)
+                loss = F.mse_loss(classifier(x1_hat).float(), ref_logits.float())
                 grad = torch.autograd.grad(loss, x_req)[0]
             v = v.detach() - gamma_path * grad.detach()
         else:
